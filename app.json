@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "핏가드",
+    "slug": "posture-ai",
+    "version": "1.0.3",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "postureai",
+    "platforms": ["android"],
+    "plugins": [
+      "expo-dev-client",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "자세 분석을 위해 카메라 접근이 필요합니다."
+        }
+      ],
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "자세 분석·운동 코칭을 위해 카메라 접근이 필요합니다.",
+          "enableMicrophonePermission": false,
+          "enableCodeScanner": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "식단 사진 분석을 위해 사진 접근이 필요합니다.",
+          "cameraPermission": "음식 사진을 찍어 칼로리를 추정하기 위해 카메라 접근이 필요합니다."
+        }
+      ],
+      [
+        "./plugins/withPoseLandmarker",
+        {
+          "minDetectionConfidence": 0.3,
+          "minPresenceConfidence": 0.3,
+          "minTrackingConfidence": 0.3
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.postureai.app",
+      "versionCode": 4,
+      "permissions": [
+        "CAMERA",
+        "android.permission.CAMERA"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#0a0e12"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e50c2c3b-685f-4869-881c-81d8538e30ce"
+      },
+      "geminiApiKey": ""
+    }
+  }
+}
